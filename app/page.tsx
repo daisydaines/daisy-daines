@@ -138,7 +138,7 @@ export default function Home() {
                 <p className="flex items-center gap-1.5 font-semibold text-white">
                   <Lock size={14} /> writing
                 </p>
-                <p className="font-mono text-[11px] text-white/40">locker room · ask for the code</p>
+                <p className="font-mono text-[11px] text-white/40">locker room · exclusive access</p>
               </div>
               <ArrowUpRight size={16} className="text-white/40 transition-colors group-hover:text-white" />
             </div>

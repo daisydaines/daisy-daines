@@ -14,7 +14,7 @@ export default async function Locker({ searchParams }: { searchParams: Promise<{
           <Lock size={12} /> LOCKER ROOM
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tighter">writing</h1>
-        <p className="mt-3 text-white/50">poems and journal entries. players and family only. ask me for the code.</p>
+        <p className="mt-3 text-white/50">poems and journal entries. exclusive access, players and family only.</p>
 
         <form action="/api/locker" method="post" className="mt-8 space-y-3">
           <input type="hidden" name="next" value={to} />
