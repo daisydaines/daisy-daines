@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Tile } from "@/components/bento/Tile";
 import { Gamecast } from "@/components/bento/Gamecast";
 import { Countdown } from "@/components/Countdown";
-import { social } from "@/lib/data";
+import { social, personalProjects, clientProjects } from "@/lib/data";
 
 const TEAMS = [
   { name: "Central Valley Bears", logo: "/logos/cv-bears.png" },
@@ -54,8 +54,7 @@ export default function Home() {
                 daines
               </h1>
               <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-none">
-                analyst & engineer. data at redo and zartico, d-i basketball analytics before that. now building software
-                for the trades.
+                i build things for the internet, write poems to express myself and pursue fitness goals that stretch me.
               </p>
               <div className="mt-5 flex gap-2">
                 {social.map((s) => (
@@ -186,6 +185,35 @@ export default function Home() {
               alt="Kobe Bryant career shot chart poster"
               className="absolute -right-3 -bottom-10 hidden w-[78%] rotate-[5deg] rounded-sm shadow-[0_18px_40px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-[2deg] md:block"
             />
+          </Tile>
+
+          {/* more builds */}
+          <Tile i={8} className="col-span-2 row-span-2 bg-[#0f0f12] p-5 md:col-span-4 md:row-span-1 md:px-6 md:py-5">
+            <div className="flex h-full flex-col">
+              <p className="font-mono text-[11px] tracking-widest text-white/40">MORE BUILDS</p>
+              <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 content-start gap-2 overflow-hidden sm:grid-cols-2 md:grid-cols-3">
+                {[...personalProjects.filter((p) => p.name !== "countitprints"), ...clientProjects]
+                  .filter((p) => p.isLive)
+                  .map((p) => (
+                    <a
+                      key={p.name}
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/b flex items-start justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+                    >
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-semibold text-white">{p.name}</span>
+                        <span className="block truncate text-[11px] text-white/45">{p.description}</span>
+                      </span>
+                      <span className="mt-0.5 flex shrink-0 items-center gap-1 font-mono text-[10px] text-white/35 group-hover/b:text-white/70">
+                        {p.tag}
+                        <ArrowUpRight size={11} />
+                      </span>
+                    </a>
+                  ))}
+              </div>
+            </div>
           </Tile>
         </div>
       </main>
