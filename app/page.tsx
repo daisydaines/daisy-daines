@@ -5,18 +5,8 @@ import { Footer } from "@/components/Footer";
 import { Tile } from "@/components/bento/Tile";
 import { Gamecast } from "@/components/bento/Gamecast";
 import { Countdown } from "@/components/Countdown";
+import { Teams } from "@/components/bento/Teams";
 import { social, personalProjects, clientProjects } from "@/lib/data";
-
-const TEAMS = [
-  { name: "Central Valley Bears", logo: "/logos/cv-bears.png" },
-  { name: "Romney Pest Control", logo: "/logos/romney.png" },
-  { name: "Utah St. George Mission", logo: "/logos/st-george.png" },
-  { name: "Utah Valley University", logo: "/logos/uvu-wolverine.png" },
-  { name: "Idaho State", logo: "/logos/isu-bengal.png" },
-  { name: "Zartico", logo: "/logos/zartico-fox.png" },
-  { name: "Redo", logo: "/logos/redo.png" },
-  { name: "PestLaunch", logo: "/logos/pestlaunch-icon.png" },
-];
 
 // 8 runs + 8 stations
 const STATIONS = ["run", "ski", "run", "sled push", "run", "sled pull", "run", "burpees", "run", "row", "run", "farmers", "run", "lunges", "run", "wall balls"];
@@ -37,9 +27,9 @@ export default function Home() {
               aria-hidden
               className="pointer-events-none absolute right-0 bottom-0 h-[92%] translate-x-[10.5%] w-auto object-contain object-right-bottom opacity-20 md:opacity-[0.36] grayscale transition-all duration-700 group-hover:opacity-50 group-hover:grayscale-[40%]"
               style={{
-                maskImage: "linear-gradient(to left, #000 70%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%)",
+                maskImage: "linear-gradient(to left, #000 60%, transparent 88%), linear-gradient(to top, transparent 0%, #000 24%)",
                 maskComposite: "intersect",
-                WebkitMaskImage: "linear-gradient(to left, #000 70%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%)",
+                WebkitMaskImage: "linear-gradient(to left, #000 60%, transparent 88%), linear-gradient(to top, transparent 0%, #000 24%)",
                 WebkitMaskComposite: "source-in",
               }}
             />
@@ -130,24 +120,10 @@ export default function Home() {
             <Gamecast />
           </Tile>
 
-          {/* teams marquee */}
-          <Tile i={5} className="col-span-2 flex flex-col justify-between bg-[#121216] py-5">
+          {/* teams */}
+          <Tile i={5} className="col-span-2 flex flex-col justify-center gap-4 bg-[#121216] py-5">
             <p className="px-5 font-mono text-[11px] tracking-widest text-white/40">8 TEAMS · 2010 → NOW</p>
-            <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-              <div className="animate-marquee flex w-max gap-4">
-                {[...TEAMS, ...TEAMS].map((t, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={i}
-                    src={t.logo}
-                    alt={i < TEAMS.length ? t.name : ""}
-                    title={t.name}
-                    className="h-[88px] w-[120px] shrink-0 rounded-2xl bg-white/[0.06] object-contain p-4 grayscale transition-all duration-300 hover:grayscale-0"
-                  />
-                ))}
-              </div>
-            </div>
-            <p className="px-5 font-mono text-[11px] text-white/30">hs → mission → college → coaching → data → building</p>
+            <Teams />
           </Tile>
 
           {/* writing, locked */}
