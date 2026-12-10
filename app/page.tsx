@@ -1,4 +1,5 @@
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Lock } from "lucide-react";
+import { XIcon } from "@/components/XIcon";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Tile } from "@/components/bento/Tile";
@@ -52,9 +53,9 @@ export default function Home() {
                 <br />
                 daines
               </h1>
-              <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-[52%]">
-                analyst & engineer. five-plus years of python, sql and a/b testing at redo and zartico, and analytics for
-                two d-i basketball staffs before that. now building software for the trades and training for hyrox.
+              <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-none">
+                analyst & engineer. data at redo and zartico, d-i basketball analytics before that. now building software
+                for the trades.
               </p>
               <div className="mt-5 flex gap-2">
                 {social.map((s) => (
@@ -63,9 +64,10 @@ export default function Home() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-white/60 transition-colors hover:bg-white hover:text-black"
+                    aria-label={s.label}
+                    className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-colors hover:bg-white hover:text-black"
                   >
-                    {s.label}
+                    {s.label === "github" ? <Github size={16} /> : s.label === "linkedin" ? <Linkedin size={16} /> : <XIcon size={14} />}
                   </a>
                 ))}
               </div>
