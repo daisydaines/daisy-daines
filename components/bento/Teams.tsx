@@ -27,12 +27,15 @@ export function Teams() {
     let last = performance.now();
     let pausedUntil = 0;
     let hover = false;
+    let pos = el.scrollLeft; // fractional position; browsers round scrollLeft, which would stall a slow drift
     const tick = (t: number) => {
       const dt = Math.min(64, t - last);
       last = t;
-      if (!hover && t > pausedUntil) el.scrollLeft += dt * 0.016;
+      if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // the user scrolled
+      if (!hover && t > pausedUntil) pos += dt * 0.016;
       const half = el.scrollWidth / 2;
-      if (el.scrollLeft >= half) el.scrollLeft -= half;
+      if (pos >= half) pos -= half;
+      el.scrollLeft = pos;
       raf = requestAnimationFrame(tick);
     };
     const pause = () => (pausedUntil = performance.now() + 2500);
