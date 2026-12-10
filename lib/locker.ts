@@ -1,12 +1,20 @@
 // Shared-password gate for /writing ("the locker room").
-// The password lives only in the WRITING_PASSWORD env var. The cookie holds a SHA-256 of
-// password + salt, so changing the password logs everyone out.
+// The repo is public, so the password itself is never in the code: only LOCKER_HASH, the SHA-256 of
+// salt + password. Guesses are lowercased and stripped of spaces before hashing, so "Bears 30" = "bears30".
+// WRITING_PASSWORD in the environment, if set, overrides it. The cookie holds the hash, so changing the
+// password logs everyone out.
 
 export const LOCKER_COOKIE = "locker";
 const SALT = "daisydaines-locker-v1";
 
+// sha256(SALT + ":" + normalized password). Set or change it with: node scripts/set-locker-password.mjs
+export const LOCKER_HASH: string | null = null;
+export const LOCKER_HINT = `esther's color + "tell me more" + my favorite basketball player's nickname. all one word, all lowercase`;
+
+export const normalize = (pw: string) => pw.toLowerCase().replace(/\s+/g, "");
+
 export async function lockerToken(password: string): Promise<string> {
-  const data = new TextEncoder().encode(`${SALT}:${password}`);
+  const data = new TextEncoder().encode(`${SALT}:${normalize(password)}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(hash))
     .map((b) => b.toString(16).padStart(2, "0"))
@@ -15,7 +23,7 @@ export async function lockerToken(password: string): Promise<string> {
 
 export async function expectedToken(): Promise<string | null> {
   const pw = process.env.WRITING_PASSWORD;
-  return pw ? lockerToken(pw) : null;
+  return pw ? lockerToken(pw) : LOCKER_HASH;
 }
 
 // constant-time string compare

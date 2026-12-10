@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Lock } from "lucide-react";
-import { safeNext } from "@/lib/locker";
+import { LOCKER_HINT, safeNext } from "@/lib/locker";
 
 export const metadata = { title: "locker room · daisydaines", robots: { index: false } };
 
@@ -28,6 +28,7 @@ export default async function Locker({ searchParams }: { searchParams: Promise<{
             aria-label="locker code"
             className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 font-mono outline-none focus:border-white/40"
           />
+          {LOCKER_HINT && <p className="font-mono text-xs text-white/40">hint: {LOCKER_HINT}</p>}
           {e === "1" && <p className="text-sm text-red-400">That code didn&apos;t work. Try again.</p>}
           {e === "off" && <p className="text-sm text-amber-300">The locker room isn&apos;t open yet.</p>}
           <button className="w-full rounded-lg bg-white px-4 py-3 font-mono text-sm text-black transition-opacity hover:opacity-85">
