@@ -47,8 +47,12 @@ export default function Home() {
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                 building pestlaunch os
               </span>
-              <h1 className="mt-auto font-mono text-5xl font-semibold tracking-tighter text-white md:text-7xl">daisydaines</h1>
-              <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-md">
+              <h1 className="mt-auto font-mono text-5xl leading-[0.9] font-semibold tracking-tighter text-white md:text-7xl">
+                daisy
+                <br />
+                daines
+              </h1>
+              <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-[52%]">
                 analyst & engineer. five-plus years of python, sql and a/b testing at redo and zartico, and analytics for
                 two d-i basketball staffs before that. now building software for the trades and training for hyrox.
               </p>
