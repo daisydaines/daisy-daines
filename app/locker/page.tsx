@@ -29,8 +29,11 @@ export default async function Locker({ searchParams }: { searchParams: Promise<{
             className="w-full rounded-lg border border-white/15 bg-white/5 px-4 py-3 font-mono outline-none focus:border-white/40"
           />
           {LOCKER_HINT.length > 0 && (
-            <div className="rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70">
-              <p className="font-mono text-[11px] tracking-widest text-white/40">HINT</p>
+            <details className="group rounded-lg border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70">
+              <summary className="cursor-pointer list-none font-mono text-[11px] tracking-widest text-white/40 select-none hover:text-white/70 [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">SHOW HINT +</span>
+                <span className="hidden group-open:inline">HINT −</span>
+              </summary>
               <ol className="mt-2 space-y-1">
                 {LOCKER_HINT.map((h, i) => (
                   <li key={h} className="flex gap-2">
@@ -40,7 +43,7 @@ export default async function Locker({ searchParams }: { searchParams: Promise<{
                 ))}
               </ol>
               <p className="mt-2 font-mono text-[11px] text-white/45">{LOCKER_HINT_NOTE}</p>
-            </div>
+            </details>
           )}
           {e === "1" && <p className="text-sm text-red-400">That code didn&apos;t work. Try again.</p>}
           {e === "off" && <p className="text-sm text-amber-300">The locker room isn&apos;t open yet.</p>}

@@ -164,12 +164,13 @@ export default function Home() {
             />
           </Tile>
 
-          {/* more builds */}
-          <Tile i={8} className="col-span-2 row-span-2 bg-[#0f0f12] p-5 md:col-span-4 md:row-span-1 md:px-6 md:py-5">
+          {/* more builds (1/3) + travel (2/3) */}
+          <div className="col-span-2 grid grid-cols-1 gap-3 md:col-span-4 md:row-span-2 md:grid-cols-3 md:gap-4">
+          <Tile i={8} className="bg-[#0f0f12] p-5 md:col-span-1 md:px-6 md:py-5">
             <div className="flex h-full flex-col">
               <p className="font-mono text-[11px] tracking-widest text-white/40">MORE BUILDS</p>
-              <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 content-start gap-2 overflow-hidden sm:grid-cols-2 md:grid-cols-3">
-                {[...personalProjects.filter((p) => !["countitprints", "relationshipOS", "missionapp"].includes(p.name)), ...clientProjects]
+              <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 content-start gap-1.5 sm:grid-cols-2 md:grid-cols-1">
+                {[...personalProjects.filter((p) => !["countitprints", "relationshipOS", "missionapp"].includes(p.name)), ...clientProjects.filter((p) => p.name !== "simplythrivenow")]
                   .map((p) => (
                     <a
                       key={p.name}
@@ -177,7 +178,7 @@ export default function Home() {
                       target={p.isLive ? "_blank" : undefined}
                       rel="noopener noreferrer"
                       aria-disabled={!p.isLive || undefined}
-                      className="group/b flex items-start justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
+                      className="group/b flex items-start justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
                     >
                       <span className="min-w-0">
                         <span className="block truncate text-[13px] font-semibold text-white">{p.name}</span>
@@ -194,9 +195,10 @@ export default function Home() {
           </Tile>
 
           {/* travel */}
-          <Tile i={9} className="col-span-2 row-span-3 bg-[#0b0b0d] p-6 md:col-span-4 md:row-span-2 md:p-8">
+          <Tile i={9} className="min-h-[520px] bg-[#0b0b0d] p-6 md:col-span-2 md:min-h-0 md:p-8">
             <Travel />
           </Tile>
+          </div>
         </div>
       </main>
       <Footer />
