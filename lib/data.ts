@@ -95,9 +95,9 @@ export const clientProjects: Project[] = [
   {
     name: "thegatheringoffriends",
     description: "community hub.",
-    url: "https://thegatheringoffriends.com/",
+    url: "https://thegatheringoffriends.co/",
     tag: "client",
-    isLive: false,
+    isLive: true,
   },
 ];
 
