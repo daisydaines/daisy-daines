@@ -26,8 +26,10 @@ export function Globe({ focus }: { focus?: { lat: number; lon: number } | null }
     let lon0 = -40; // view centre
     let lat0 = 18;
     let drag: { x: number; y: number; lon: number; lat: number } | null = null;
-    let idleUntil = 0;
     let alive = true;
+    let last = performance.now();
+    let spin = 0; // current spin speed, deg/s; eases toward SPIN so it picks up smoothly after hover or drag
+    const SPIN = 7;
 
     fetch("/globe-dots.json")
       .then((r) => r.json())
@@ -44,6 +46,8 @@ export function Globe({ focus }: { focus?: { lat: number; lon: number } | null }
     ro.observe(cv);
 
     const draw = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
       const W = cv.width;
       const H = cv.height;
       const R = Math.min(W, H) * 0.42;
@@ -101,15 +105,17 @@ export function Globe({ focus }: { focus?: { lat: number; lon: number } | null }
 
       // motion: ease toward a hovered country, otherwise spin slowly
       const f = focusRef.current;
-      if (!drag) {
-        if (f) {
-          const dl = ((((f.lon - lon0) % 360) + 540) % 360) - 180;
-          lon0 += dl * 0.06;
-          lat0 += (Math.max(-30, Math.min(45, f.lat)) - lat0) * 0.06;
-        } else if (!reduce && t > idleUntil) {
-          lon0 += 0.06;
-          lat0 += (18 - lat0) * 0.01;
-        }
+      if (drag) {
+        spin = 0;
+      } else if (f) {
+        spin = 0;
+        const dl = ((((f.lon - lon0) % 360) + 540) % 360) - 180;
+        lon0 += dl * 0.06;
+        lat0 += (Math.max(-30, Math.min(45, f.lat)) - lat0) * 0.06;
+      } else if (!reduce) {
+        spin += (SPIN - spin) * Math.min(1, dt * 2.5); // back to full speed in about a second, no pause
+        lon0 += spin * dt;
+        lat0 += (18 - lat0) * Math.min(1, dt * 0.6);
       }
       raf = requestAnimationFrame(draw);
     };
@@ -126,7 +132,6 @@ export function Globe({ focus }: { focus?: { lat: number; lon: number } | null }
     };
     const up = () => {
       drag = null;
-      idleUntil = performance.now() + 1500;
     };
     cv.addEventListener("pointerdown", down);
     cv.addEventListener("pointermove", move);
