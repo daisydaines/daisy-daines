@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <clipPath id="disc"><circle cx="200" cy="170" r="150"/></clipPath>
+  </defs>
+  <circle cx="200" cy="170" r="156" fill="#fff4e6"/>
+  <g clip-path="url(#disc)">
+    <rect x="0" y="0" width="400" height="400" fill="#f6c58f"/>
+    <circle cx="262" cy="118" r="38" fill="#ffe7b3"/>
+    <!-- far ridge -->
+    <path d="M40 210 L95 150 L118 162 L150 128 L190 128 L205 150 L248 150 L270 132 L320 132 L360 186 L360 330 L40 330 Z" fill="#e0805a"/>
+    <!-- mesa with the white sandstone cap, like the bluffs over town -->
+    <path d="M40 236 L70 200 L128 200 L146 184 L222 184 L240 204 L300 204 L330 230 L360 236 L360 330 L40 330 Z" fill="#c4563a"/>
+    <path d="M128 200 L146 184 L222 184 L240 204 Z" fill="#f2e3cf"/>
+    <!-- foreground rock -->
+    <path d="M40 270 L92 244 L150 258 L210 236 L262 254 L320 240 L360 262 L360 330 L40 330 Z" fill="#8e3423"/>
+  </g>
+  <circle cx="200" cy="170" r="150" fill="none" stroke="#8e3423" stroke-width="8"/>
+  <text x="200" y="365" text-anchor="middle" font-family="Arial Black, Helvetica Neue, Arial, sans-serif" font-weight="900" font-size="52" letter-spacing="2" fill="#8e3423">ST. GEORGE</text>
+  <text x="200" y="393" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="8" fill="#c4563a">UTAH · 2014–2016</text>
+</svg>

@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 
 const words = [
+  "dad 💛",
   "builder.",
   "poet.",
-  "future dunker.",
   "developer.",
   "hyrox racer.",
   "writer.",
@@ -17,18 +17,22 @@ const DELETING_MS = 38;
 const PAUSE_FULL = 1600;
 const PAUSE_EMPTY = 180;
 
-export function TypewriterTagline() {
+export function TypewriterTagline({
+  className = "text-foreground/50",
+  caretClassName = "bg-foreground/40",
+}: { className?: string; caretClassName?: string } = {}) {
   const [displayed, setDisplayed] = useState("");
   const [wordIdx, setWordIdx] = useState(0);
   const [phase, setPhase] = useState<"typing" | "pausing" | "deleting" | "waiting">("typing");
 
   useEffect(() => {
-    const word = words[wordIdx];
+    const word = Array.from(words[wordIdx]); // by character, so emoji aren't split mid-type
+    const shown = Array.from(displayed);
 
     if (phase === "typing") {
-      if (displayed.length < word.length) {
+      if (shown.length < word.length) {
         const t = setTimeout(
-          () => setDisplayed(word.slice(0, displayed.length + 1)),
+          () => setDisplayed(word.slice(0, shown.length + 1).join("")),
           TYPING_MS
         );
         return () => clearTimeout(t);
@@ -43,9 +47,9 @@ export function TypewriterTagline() {
     }
 
     if (phase === "deleting") {
-      if (displayed.length > 0) {
+      if (shown.length > 0) {
         const t = setTimeout(
-          () => setDisplayed((d) => d.slice(0, -1)),
+          () => setDisplayed((d) => Array.from(d).slice(0, -1).join("")),
           DELETING_MS
         );
         return () => clearTimeout(t);
@@ -64,10 +68,10 @@ export function TypewriterTagline() {
   }, [displayed, wordIdx, phase]);
 
   return (
-    <span className="font-mono text-lg md:text-xl text-foreground/50 tracking-tight">
+    <span className={`font-mono text-lg md:text-xl tracking-tight ${className}`}>
       {displayed}
       <span
-        className="inline-block w-[2px] h-[1.1em] bg-foreground/40 ml-0.5 align-middle"
+        className={`inline-block w-[2px] h-[1.1em] ml-0.5 align-middle ${caretClassName}`}
         style={{ animation: "blink 1.1s step-end infinite" }}
       />
     </span>

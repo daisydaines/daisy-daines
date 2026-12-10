@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "daisydaines — builder. poet. future dunker.";
+export const alt = "daisydaines — dad. builder. poet.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +52,7 @@ export default function Image() {
             letterSpacing: "-0.01em",
           }}
         >
-          builder. poet. future dunker.
+          dad. builder. poet.
         </div>
       </div>
     ),
