@@ -31,7 +31,7 @@ export function Teams() {
       const dt = Math.min(64, t - last);
       last = t;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // the user scrolled
-      if (!el.matches(":hover") && t > pausedUntil) pos += dt * 0.009; // checked every frame, so it resumes the instant the mouse leaves
+      if (!el.matches(":hover") && t > pausedUntil) pos += dt * 0.012; // checked every frame, so it resumes the instant the mouse leaves
       const half = el.scrollWidth / 2;
       if (pos >= half) pos -= half;
       el.scrollLeft = pos;
