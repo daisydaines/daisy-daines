@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 
 const words = [
-  "dad.",
+  "dad 💛",
   "builder.",
   "poet.",
   "developer.",
@@ -26,12 +26,13 @@ export function TypewriterTagline({
   const [phase, setPhase] = useState<"typing" | "pausing" | "deleting" | "waiting">("typing");
 
   useEffect(() => {
-    const word = words[wordIdx];
+    const word = Array.from(words[wordIdx]); // by character, so emoji aren't split mid-type
+    const shown = Array.from(displayed);
 
     if (phase === "typing") {
-      if (displayed.length < word.length) {
+      if (shown.length < word.length) {
         const t = setTimeout(
-          () => setDisplayed(word.slice(0, displayed.length + 1)),
+          () => setDisplayed(word.slice(0, shown.length + 1).join("")),
           TYPING_MS
         );
         return () => clearTimeout(t);
@@ -46,9 +47,9 @@ export function TypewriterTagline({
     }
 
     if (phase === "deleting") {
-      if (displayed.length > 0) {
+      if (shown.length > 0) {
         const t = setTimeout(
-          () => setDisplayed((d) => d.slice(0, -1)),
+          () => setDisplayed((d) => Array.from(d).slice(0, -1).join("")),
           DELETING_MS
         );
         return () => clearTimeout(t);
