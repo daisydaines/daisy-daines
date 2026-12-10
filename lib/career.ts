@@ -24,6 +24,26 @@ export interface Milestone {
   tag?: string; // badge text when there's no logo
 }
 
+// short version for the LED ribbon board in the gamecast
+export const LED: Record<string, string> = {
+  cvhs: "CV BEARS · #30 · 2010–14",
+  "romney-14": "ROMNEY PEST · FIRST SUMMER SELLING",
+  mission: "ST. GEORGE MISSION · 2014–16",
+  uvu: "UTAH VALLEY · BS BIOLOGY",
+  romney: "ROMNEY PEST · $500K+ CLOSED",
+  "uvu-mbb": "UVU HOOPS · WAC TITLE SEASON",
+  isu: "IDAHO STATE · ANALYTICS + COACHING",
+  zartico: "ZARTICO · REPORTS 98% FASTER",
+  cs50: "HARVARD CS50",
+  "zartico-eng": "ZARTICO · 90% FEWER BUGS",
+  redo: "REDO · $4M+ FROM A/B TESTS",
+  pestlaunch: "PESTLAUNCH OS · LIVE",
+  godfirst: "GOD FIRST · COMING SOON",
+  courts: "COUNT IT PRINTS · SHOT CHARTS",
+  "hyrox-slc": "HYROX SLC · FINISHED",
+  "hyrox-lv": "HYROX LAS VEGAS · 3.13.27",
+};
+
 export const milestones: Milestone[] = [
   { id: "cvhs", title: "Central Valley Bears", org: "Central Valley High School", role: "#30", years: "2010 – 2014", era: "school", logo: "/logos/cv-bears.png" },
   { id: "romney-14", title: "First summer selling", org: "Romney Pest Control", role: "door to door, Texas", years: "summer 2014", era: "school", logo: "/logos/romney.png" },

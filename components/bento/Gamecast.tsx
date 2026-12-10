@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ERAS, placeMilestones, type Era } from "@/lib/career";
+import { ERAS, LED, placeMilestones, type Era } from "@/lib/career";
 
 // Career as an ESPN-style 3D play-by-play: a full court seen from a low broadcast camera, stands and an LED
 // ribbon board behind it (showing the current milestone), and each milestone as a shot into the right hoop.
@@ -234,7 +234,7 @@ export function Gamecast() {
   const cur = PLAYS[Math.min(n, PLAYS.length) - 1];
   const feed = PLAYS.slice(0, n).reverse().slice(0, 4);
   const col = ERAS[cur.era].color;
-  const ribbon = `${cur.org.toUpperCase()} · ${cur.title.toUpperCase()} · ${(cur.note ?? cur.years).toUpperCase()}`;
+  const ribbon = LED[cur.id] ?? `${cur.title} · ${cur.years}`.toUpperCase();
   const rimTop = ft(HOOP_X, 0);
 
   return (
