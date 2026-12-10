@@ -24,13 +24,13 @@ const lora = Lora({
 
 export const metadata: Metadata = {
   title: "daisydaines",
-  description: "builder. poet. future dunker.",
+  description: "dad. builder. poet.",
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
     title: "daisydaines",
-    description: "builder. poet. future dunker.",
+    description: "dad. builder. poet.",
     url: "https://daisydaines.com",
     siteName: "daisydaines",
   },

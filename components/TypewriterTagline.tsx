@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 
 const words = [
+  "dad.",
   "builder.",
   "poet.",
   "developer.",
