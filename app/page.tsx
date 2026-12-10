@@ -6,6 +6,7 @@ import { Tile } from "@/components/bento/Tile";
 import { Gamecast } from "@/components/bento/Gamecast";
 import { Countdown } from "@/components/Countdown";
 import { Teams } from "@/components/bento/Teams";
+import { Travel } from "@/components/bento/Travel";
 import { TypewriterTagline } from "@/components/TypewriterTagline";
 import { social, personalProjects, clientProjects } from "@/lib/data";
 
@@ -190,6 +191,11 @@ export default function Home() {
                   ))}
               </div>
             </div>
+          </Tile>
+
+          {/* travel */}
+          <Tile i={9} className="col-span-2 row-span-3 bg-[#0b0b0d] p-6 md:col-span-4 md:row-span-2 md:p-8">
+            <Travel />
           </Tile>
         </div>
       </main>
