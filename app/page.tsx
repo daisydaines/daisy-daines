@@ -28,13 +28,27 @@ export default function Home() {
         <div className="grid auto-rows-[168px] grid-cols-2 gap-3 md:auto-rows-[190px] md:grid-cols-4 md:gap-4">
           {/* intro */}
           <Tile i={0} className="col-span-2 row-span-2 bg-[#0f0f12] p-6 md:p-8">
-            <div className="flex h-full flex-col">
+            {/* faded portrait, right side, like the player cut-outs on the shot-chart posters */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/me.webp"
+              alt=""
+              aria-hidden
+              className="pointer-events-none absolute right-0 bottom-0 h-[92%] w-auto object-contain object-right-bottom opacity-[0.36] grayscale transition-all duration-700 group-hover:opacity-50 group-hover:grayscale-[40%]"
+              style={{
+                maskImage: "linear-gradient(to left, #000 70%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%)",
+                maskComposite: "intersect",
+                WebkitMaskImage: "linear-gradient(to left, #000 70%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%)",
+                WebkitMaskComposite: "source-in",
+              }}
+            />
+            <div className="relative flex h-full flex-col">
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                 building pestlaunch os
               </span>
               <h1 className="mt-auto font-mono text-5xl font-semibold tracking-tighter text-white md:text-7xl">daisydaines</h1>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
+              <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-md">
                 analyst & engineer. five-plus years of python, sql and a/b testing at redo and zartico, and analytics for
                 two d-i basketball staffs before that. now building software for the trades and training for hyrox.
               </p>
@@ -107,7 +121,7 @@ export default function Home() {
           </Tile>
 
           {/* career gamecast */}
-          <Tile i={4} className="col-span-2 row-span-2 bg-[#0b0b0d] p-5 md:p-6">
+          <Tile i={4} className="col-span-2 row-span-3 bg-[#0b0b0d] p-5 md:p-6">
             <Gamecast />
           </Tile>
 
@@ -132,10 +146,10 @@ export default function Home() {
           </Tile>
 
           {/* writing, locked */}
-          <Tile i={6} href="/writing" className="col-span-1 bg-[#141018] p-5">
+          <Tile i={6} href="/writing" className="col-span-1 bg-[#141018] p-5 md:row-span-2">
             <div className="space-y-2 blur-[3px] transition-all duration-500 group-hover:blur-[1.5px]" aria-hidden>
-              {[92, 70, 84, 55, 76].map((w, i) => (
-                <div key={i} className="h-2 rounded-full bg-white/25" style={{ width: `${w}%` }} />
+              {[92, 70, 84, 55, 76, 0, 88, 64, 80, 47, 0, 90, 72, 58, 83, 66].map((w, i) => (
+                <div key={i} className={w ? "h-2 rounded-full bg-white/25" : "h-3"} style={{ width: `${w}%` }} />
               ))}
             </div>
             <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
@@ -150,16 +164,22 @@ export default function Home() {
           </Tile>
 
           {/* countitprints */}
-          <Tile i={7} href="https://countitprints.com" className="col-span-1 border-transparent bg-[#f4efe6] p-5 text-black">
+          <Tile i={7} href="https://countitprints.com" className="col-span-1 border-transparent bg-[#f4efe6] p-5 text-black md:row-span-2">
+            <div className="flex items-start gap-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/logos/countitprints.png" alt="" className="h-8 w-8 object-contain" />
+              <div>
+                <p className="text-lg leading-tight font-bold tracking-tight">countitprints</p>
+                <p className="font-mono text-[11px] text-black/55">shot chart posters</p>
+              </div>
+              <ArrowUpRight size={16} className="ml-auto text-black/40" />
+            </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/logos/countitprints.png"
-              alt=""
-              className="absolute right-4 bottom-4 h-20 w-20 object-contain transition-transform duration-500 group-hover:scale-110"
+              src="/poster-kobe.webp"
+              alt="Kobe Bryant career shot chart poster"
+              className="absolute -right-3 -bottom-10 hidden w-[78%] rotate-[5deg] rounded-sm shadow-[0_18px_40px_rgba(0,0,0,.35)] transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-[2deg] md:block"
             />
-            <p className="text-lg font-bold tracking-tight">countitprints</p>
-            <p className="font-mono text-[11px] text-black/55">shot chart posters</p>
-            <ArrowUpRight size={16} className="absolute top-5 right-5 text-black/40" />
           </Tile>
         </div>
       </main>

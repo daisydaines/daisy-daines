@@ -20,9 +20,9 @@ const ft = (fx: number, fz: number) => ({ x: FW / 2 + fx * FT, y: FH / 2 + fz * 
 const HOOP_X = 41.75;
 
 const Q: Record<Era, string> = { school: "Q1", mission: "Q2", work: "Q3", building: "Q4" };
-const STEP_MS = 3000;
-const END_HOLD_MS = 5500;
-const FLIGHT = 1.2;
+const STEP_MS = 4400;
+const END_HOLD_MS = 7000;
+const FLIGHT = 1.5;
 
 function shotName(dist: number) {
   if (dist < 5) return "layup";
@@ -38,9 +38,15 @@ function buildPlays() {
   const seen: Record<string, number> = {};
   const line: Record<string, number> = { Q1: 0, Q2: 0, Q3: 0, Q4: 0 };
   let score = 0;
+  let seed = 1314;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   return dots.map((d) => {
     const k = (seen[d.era] = (seen[d.era] ?? 0) + 1);
-    const sec = Math.round(720 - (720 * k) / (perQ[d.era] + 1));
+    // real-looking game clock: spread through the quarter with jitter, never on a round number
+    const slot = 720 / (perQ[d.era] + 1);
+    let sec = Math.round(720 - slot * k + (rnd() - 0.5) * slot * 0.7);
+    sec = Math.min(711, Math.max(9, sec));
+    if (sec % 5 === 0) sec += 3;
     const clock = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
     const dist = Math.hypot(d.x, d.y);
     const pts = d.next ? 0 : dist >= 22 ? 3 : 2;
@@ -186,9 +192,37 @@ function Badge({ logo, tag, size }: { logo?: string; tag?: string; size: string 
   );
 }
 
+type PlayT = (typeof PLAYS)[number];
+
+function Play({ p, big }: { p: PlayT; big?: boolean }) {
+  const c = ERAS[p.era].color;
+  return (
+    <div className={`relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/10 ${big ? "bg-white/[0.06] py-2 pr-3 pl-3.5" : "bg-white/[0.03] py-1.5 pr-3 pl-3"}`}>
+      <span className="absolute top-0 bottom-0 left-0 w-[3px]" style={{ background: c }} />
+      <span className="w-[52px] shrink-0 font-mono text-[10px] tabular-nums text-white/45">{p.next ? "Q4 live" : `${p.q} ${p.clock}`}</span>
+      <Badge logo={p.logo} tag={p.tag} size={big ? "h-8 w-8" : "h-6 w-6"} />
+      <div className="min-w-0 flex-1">
+        <p className={`truncate leading-tight font-semibold text-white ${big ? "text-[13px]" : "text-[12px]"}`}>{p.call}</p>
+        <p className="truncate font-mono text-[10px] text-white/55">
+          {p.title} · {p.org}
+          {big ? ` · ${p.years}` : ""}
+        </p>
+        {big && p.note && <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/80">{p.note}</p>}
+      </div>
+      <div className="shrink-0 text-right font-mono leading-tight">
+        <p className="text-[13px] font-black tabular-nums" style={{ color: c }}>
+          {p.next ? "IN AIR" : `+${p.pts}`}
+        </p>
+        <p className="text-[10px] tabular-nums text-white/50">{p.next ? "next" : p.score}</p>
+      </div>
+    </div>
+  );
+}
+
 export function Gamecast() {
   const reduce = useReducedMotion();
   const [n, setN] = useState(reduce ? PLAYS.length : 1);
+  const [open, setOpen] = useState(false);
   const { ref, k } = useCover();
 
   useEffect(() => {
@@ -198,13 +232,13 @@ export function Gamecast() {
   }, [n, reduce]);
 
   const cur = PLAYS[Math.min(n, PLAYS.length) - 1];
-  const prev = n > 1 ? PLAYS[n - 2] : null;
+  const feed = PLAYS.slice(0, n).reverse().slice(0, 4);
   const col = ERAS[cur.era].color;
   const ribbon = `${cur.org.toUpperCase()} · ${cur.title.toUpperCase()} · ${(cur.note ?? cur.years).toUpperCase()}`;
   const rimTop = ft(HOOP_X, 0);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="relative flex h-full flex-col">
       {/* scorebug */}
       <div className="flex items-stretch gap-2">
         <div className="flex items-center gap-2.5 rounded-xl bg-white/[0.06] py-1.5 pr-3 pl-1.5">
@@ -248,7 +282,7 @@ export function Gamecast() {
       </div>
 
       {/* arena */}
-      <div ref={ref} className="relative mt-3 min-h-0 flex-1 overflow-hidden rounded-2xl bg-[#060608]">
+      <div ref={ref} className="relative mt-3 aspect-[640/290] shrink-0 overflow-hidden rounded-2xl bg-[#060608]">
         <div className="absolute top-0 left-1/2" style={{ width: SW, height: SH, transformOrigin: "50% 0", transform: `translateX(-50%) scale(${k})` }}>
           {/* arena glow behind the stands */}
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_10%,#2a2a36_0%,#060608_70%)]" />
@@ -405,53 +439,65 @@ export function Gamecast() {
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_80%_at_50%_50%,transparent_55%,rgba(6,6,8,.9))]" />
         </div>
 
-        {/* play-by-play: latest call + previous */}
-        <div className="absolute inset-x-3 bottom-3 flex flex-col gap-1.5">
-          <AnimatePresence initial={false} mode="popLayout">
-            {prev && (
-              <motion.div
-                key={`p-${prev.id}`}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.55 }}
-                exit={{ opacity: 0 }}
-                className="hidden items-center gap-2 rounded-lg bg-black/55 px-2.5 py-1 backdrop-blur-md md:flex"
-              >
-                <span className="font-mono text-[10px] text-white/50">{prev.q} {prev.clock}</span>
-                <span className="truncate text-[11px] text-white/80">
-                  {prev.call} · {prev.title}
-                </span>
-                <span className="ml-auto font-mono text-[10px] text-white/60">{prev.score}</span>
-              </motion.div>
-            )}
-            <motion.div
-              key={`c-${cur.id}`}
-              layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/10 bg-black/70 py-2 pr-3 pl-3.5 backdrop-blur-md"
-            >
-              <span className="absolute top-0 bottom-0 left-0 w-[3px]" style={{ background: col }} />
-              <Badge logo={cur.logo} tag={cur.tag} size="h-8 w-8" />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] leading-tight font-semibold text-white">{cur.call}</p>
-                <p className="truncate font-mono text-[10px] text-white/55">
-                  {cur.title} · {cur.org} · {cur.years}
-                </p>
-                {cur.note && <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/80">{cur.note}</p>}
-              </div>
-              <div className="shrink-0 text-right font-mono leading-tight">
-                <p className="text-sm font-black tabular-nums" style={{ color: col }}>
-                  {cur.next ? "IN AIR" : `+${cur.pts}`}
-                </p>
-                <p className="text-[9px] text-white/40">{cur.next ? "next possession" : `${cur.q} ${cur.clock}`}</p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
       </div>
+
+      {/* play-by-play, under the court: newest on top, older ones pushed down and faded */}
+      <div className="relative mt-3 min-h-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]">
+        <ol className="flex flex-col gap-1.5">
+          <AnimatePresence initial={false} mode="popLayout">
+            {feed.map((p, i) => (
+              <motion.li
+                key={p.id}
+                layout
+                initial={{ opacity: 0, y: -16, scale: 0.98 }}
+                animate={{ opacity: i === 0 ? 1 : Math.max(0.15, 0.6 - (i - 1) * 0.22), y: 0, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <Play p={p} big={i === 0} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ol>
+      </div>
+      {n > 1 && (
+        <button
+          onClick={() => setOpen(true)}
+          className="relative mt-1 self-center rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] tracking-widest text-white/60 transition-colors hover:bg-white hover:text-black"
+        >
+          SEE FULL PLAY-BY-PLAY · {n}
+        </button>
+      )}
+
+      {/* full play-by-play */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.3 }}
+            className="absolute inset-0 z-20 flex flex-col rounded-3xl bg-[#0b0b0d]/95 p-5 backdrop-blur-md"
+          >
+            <div className="mb-3 flex items-center justify-between">
+              <p className="font-mono text-[11px] tracking-widest text-white/50">PLAY-BY-PLAY · DAINES {cur.score}</p>
+              <button onClick={() => setOpen(false)} className="font-mono text-[11px] text-white/60 hover:text-white">
+                close ✕
+              </button>
+            </div>
+            <ol className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pr-1">
+              {PLAYS.slice(0, n)
+                .slice()
+                .reverse()
+                .map((p) => (
+                  <li key={p.id}>
+                    <Play p={p} big />
+                  </li>
+                ))}
+            </ol>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
