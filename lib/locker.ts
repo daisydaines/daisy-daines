@@ -9,7 +9,8 @@ const SALT = "daisydaines-locker-v1";
 
 // sha256(SALT + ":" + normalized password). Set or change it with: node scripts/set-locker-password.mjs
 export const LOCKER_HASH: string | null = "944058d912b19c1babc53e16eedbf8fab2ce63e12a98bd02c6ab3530ecff536e";
-export const LOCKER_HINT = `esther's color + "tell me more" + my favorite basketball player's nickname. all one word, all lowercase`;
+export const LOCKER_HINT = [`esther's color`, `"tell me more"`, `my favorite basketball player's nickname`];
+export const LOCKER_HINT_NOTE = "all one word. all lowercase.";
 
 export const normalize = (pw: string) => pw.toLowerCase().replace(/\s+/g, "");
 
