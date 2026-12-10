@@ -35,8 +35,8 @@ export default function Home() {
               </span>
               <h1 className="mt-auto font-mono text-5xl font-semibold tracking-tighter text-white md:text-7xl">daisydaines</h1>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
-                builder, data analyst and former college coach. i make software for the trades, chart shots for fun, and
-                train for hyrox.
+                analyst & engineer. five-plus years of python, sql and a/b testing at redo and zartico, and analytics for
+                two d-i basketball staffs before that. now building software for the trades and training for hyrox.
               </p>
               <div className="mt-5 flex gap-2">
                 {social.map((s) => (
