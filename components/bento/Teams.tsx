@@ -26,30 +26,23 @@ export function Teams() {
     let raf = 0;
     let last = performance.now();
     let pausedUntil = 0;
-    let hover = false;
     let pos = el.scrollLeft; // fractional position; browsers round scrollLeft, which would stall a slow drift
     const tick = (t: number) => {
       const dt = Math.min(64, t - last);
       last = t;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // the user scrolled
-      if (!hover && t > pausedUntil) pos += dt * 0.009;
+      if (!el.matches(":hover") && t > pausedUntil) pos += dt * 0.005; // checked every frame, so it resumes the instant the mouse leaves
       const half = el.scrollWidth / 2;
       if (pos >= half) pos -= half;
       el.scrollLeft = pos;
       raf = requestAnimationFrame(tick);
     };
     const pause = () => (pausedUntil = performance.now() + 2500);
-    const enter = () => (hover = true);
-    const leave = () => (hover = false); // resume right away
     el.addEventListener("touchstart", pause, { passive: true }); // touch has no hover: hold briefly after a swipe
-    el.addEventListener("pointerenter", enter);
-    el.addEventListener("pointerleave", leave);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
       el.removeEventListener("touchstart", pause);
-      el.removeEventListener("pointerenter", enter);
-      el.removeEventListener("pointerleave", leave);
     };
   }, [reduce]);
 
@@ -58,11 +51,11 @@ export function Teams() {
       ref={ref}
       className="overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [&::-webkit-scrollbar]:hidden"
     >
-      <ul className="flex w-max gap-7 px-5">
+      <ul className="flex w-max gap-7 px-5 py-3">
         {[...TEAMS, ...TEAMS].map((t, i) => (
           <li key={i} className="flex w-[84px] shrink-0 flex-col items-center gap-2" aria-hidden={i >= TEAMS.length || undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={t.logo} alt={t.name} title={t.name} draggable={false} className="h-16 w-20 object-contain transition-transform duration-300 hover:scale-110" />
+            <img src={t.logo} alt={t.name} title={t.name} draggable={false} className="h-16 w-20 object-contain transition-transform duration-300 hover:scale-105" />
             <span className="font-mono text-[10px] tabular-nums text-white/45">{t.years}</span>
           </li>
         ))}
