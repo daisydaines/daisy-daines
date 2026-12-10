@@ -31,7 +31,7 @@ export function Teams() {
       const dt = Math.min(64, t - last);
       last = t;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // the user scrolled
-      if (!el.matches(":hover") && t > pausedUntil) pos += dt * 0.005; // checked every frame, so it resumes the instant the mouse leaves
+      if (!el.matches(":hover") && t > pausedUntil) pos += dt * 0.009; // checked every frame, so it resumes the instant the mouse leaves
       const half = el.scrollWidth / 2;
       if (pos >= half) pos -= half;
       el.scrollLeft = pos;
@@ -51,11 +51,11 @@ export function Teams() {
       ref={ref}
       className="overflow-x-auto [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [&::-webkit-scrollbar]:hidden"
     >
-      <ul className="flex w-max gap-7 px-5 py-3">
+      <ul className="flex w-max gap-7 px-5 py-2">
         {[...TEAMS, ...TEAMS].map((t, i) => (
           <li key={i} className="flex w-[84px] shrink-0 flex-col items-center gap-2" aria-hidden={i >= TEAMS.length || undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={t.logo} alt={t.name} title={t.name} draggable={false} className="h-16 w-20 object-contain transition-transform duration-300 hover:scale-105" />
+            <img src={t.logo} alt={t.name} title={t.name} draggable={false} className="h-14 w-20 object-contain transition-transform duration-300 hover:scale-105" />
             <span className="font-mono text-[10px] tabular-nums text-white/45">{t.years}</span>
           </li>
         ))}

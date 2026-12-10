@@ -34,17 +34,13 @@ export default function Home() {
               }}
             />
             <div className="relative flex h-full flex-col">
-              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                building pestlaunch os
-              </span>
               <h1 className="mt-auto font-mono text-5xl leading-[0.9] font-semibold tracking-tighter text-white md:text-7xl">
                 daisy
                 <br />
                 daines
               </h1>
               <p className="mt-4 max-w-[62%] text-[15px] leading-relaxed text-white/60 md:max-w-none">
-                i build things for the internet, write poems to express myself and pursue fitness goals that stretch me.
+                i build things for the internet, write poems to express myself and enjoy working out.
               </p>
               <div className="mt-5 flex gap-2">
                 {social.map((s) => (
@@ -121,7 +117,7 @@ export default function Home() {
           </Tile>
 
           {/* teams */}
-          <Tile i={5} className="col-span-2 flex flex-col justify-center gap-4 bg-[#121216] py-5">
+          <Tile i={5} className="col-span-2 flex flex-col justify-center gap-2 bg-[#121216] py-4">
             <p className="px-5 font-mono text-[11px] tracking-widest text-white/40">8 TEAMS · 2010 → NOW</p>
             <Teams />
           </Tile>
@@ -168,14 +164,14 @@ export default function Home() {
             <div className="flex h-full flex-col">
               <p className="font-mono text-[11px] tracking-widest text-white/40">MORE BUILDS</p>
               <div className="mt-3 grid min-h-0 flex-1 grid-cols-1 content-start gap-2 overflow-hidden sm:grid-cols-2 md:grid-cols-3">
-                {[...personalProjects.filter((p) => p.name !== "countitprints"), ...clientProjects]
-                  .filter((p) => p.isLive)
+                {[...personalProjects.filter((p) => !["countitprints", "relationshipOS", "missionapp"].includes(p.name)), ...clientProjects]
                   .map((p) => (
                     <a
                       key={p.name}
-                      href={p.url}
-                      target="_blank"
+                      href={p.isLive ? p.url : undefined}
+                      target={p.isLive ? "_blank" : undefined}
                       rel="noopener noreferrer"
+                      aria-disabled={!p.isLive || undefined}
                       className="group/b flex items-start justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 py-2 transition-colors hover:border-white/25 hover:bg-white/[0.07]"
                     >
                       <span className="min-w-0">
@@ -183,8 +179,8 @@ export default function Home() {
                         <span className="block truncate text-[11px] text-white/45">{p.description}</span>
                       </span>
                       <span className="mt-0.5 flex shrink-0 items-center gap-1 font-mono text-[10px] text-white/35 group-hover/b:text-white/70">
-                        {p.tag}
-                        <ArrowUpRight size={11} />
+                        {p.isLive ? p.tag : "coming soon"}
+                        {p.isLive && <ArrowUpRight size={11} />}
                       </span>
                     </a>
                   ))}

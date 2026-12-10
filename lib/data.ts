@@ -65,6 +65,13 @@ export const personalProjects: Project[] = [
 
 export const clientProjects: Project[] = [
   {
+    name: "mrdavebutler",
+    description: "trips, newsletter and courses for an author and guide.",
+    url: "https://www.mrdavebutler.com/",
+    tag: "client",
+    isLive: true,
+  },
+  {
     name: "huxtablehomes",
     description: "real estate.",
     url: "https://huxtablehomes.com/",
