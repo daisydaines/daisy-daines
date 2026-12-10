@@ -14,8 +14,8 @@ const TEAMS = [
   { name: "PestLaunch", logo: "/logos/pestlaunch-icon.png", years: "2026–" },
 ];
 
-// Logo strip that drifts on its own but can be scrolled or swiped by hand. Drift pauses while the
-// pointer is over it and for a few seconds after any manual scroll; it loops seamlessly.
+// Logo strip that drifts slowly on its own and can be scrolled or swiped by hand. The drift stops only while
+// the mouse is over it and resumes the moment it leaves (on touch, it holds briefly after a swipe).
 export function Teams() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -32,7 +32,7 @@ export function Teams() {
       const dt = Math.min(64, t - last);
       last = t;
       if (Math.abs(el.scrollLeft - pos) > 1.5) pos = el.scrollLeft; // the user scrolled
-      if (!hover && t > pausedUntil) pos += dt * 0.016;
+      if (!hover && t > pausedUntil) pos += dt * 0.009;
       const half = el.scrollWidth / 2;
       if (pos >= half) pos -= half;
       el.scrollLeft = pos;
@@ -40,21 +40,14 @@ export function Teams() {
     };
     const pause = () => (pausedUntil = performance.now() + 2500);
     const enter = () => (hover = true);
-    const leave = () => {
-      hover = false;
-      pause();
-    };
-    el.addEventListener("wheel", pause, { passive: true });
-    el.addEventListener("touchstart", pause, { passive: true });
-    el.addEventListener("pointerdown", pause);
+    const leave = () => (hover = false); // resume right away
+    el.addEventListener("touchstart", pause, { passive: true }); // touch has no hover: hold briefly after a swipe
     el.addEventListener("pointerenter", enter);
     el.addEventListener("pointerleave", leave);
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      el.removeEventListener("wheel", pause);
       el.removeEventListener("touchstart", pause);
-      el.removeEventListener("pointerdown", pause);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
     };
