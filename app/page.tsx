@@ -1,37 +1,169 @@
+import { ArrowUpRight, Lock } from "lucide-react";
 import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
-import { Projects } from "@/components/Projects";
-import { Writing } from "@/components/Writing";
-import { Reading } from "@/components/Reading";
-import { Goals } from "@/components/Goals";
 import { Footer } from "@/components/Footer";
-import { getAllWritings } from "@/lib/writing";
-import { poems } from "@/lib/data";
+import { Tile } from "@/components/bento/Tile";
+import { Gamecast } from "@/components/bento/Gamecast";
+import { Countdown } from "@/components/Countdown";
+import { social } from "@/lib/data";
 
-export default async function Home() {
-  const inHouse = getAllWritings().map((w) => ({
-    title: w.title,
-    url: `/writing/${w.slug}`,
-    date: w.dateDisplay,
-  }));
+const TEAMS = [
+  { name: "Central Valley Bears", logo: "/logos/cv-bears.png" },
+  { name: "Romney Pest Control", logo: "/logos/romney.png" },
+  { name: "Utah St. George Mission", logo: "/logos/st-george.png" },
+  { name: "Utah Valley University", logo: "/logos/uvu-wolverine.png" },
+  { name: "Idaho State", logo: "/logos/isu-bengal.png" },
+  { name: "Zartico", logo: "/logos/zartico-fox.png" },
+  { name: "Redo", logo: "/logos/redo.png" },
+  { name: "PestLaunch", logo: "/logos/pestlaunch-icon.png" },
+];
 
-  // WordPress poems that haven't been migrated in-house yet (include private to suppress their legacy entries)
-  const inHouseTitles = new Set(getAllWritings({ includePrivate: true }).map((w) => w.title));
-  const legacy = poems
-    .filter((p) => !inHouseTitles.has(p.title))
-    .map((p) => ({ title: p.title, url: p.url, date: p.date }));
+// 8 runs + 8 stations
+const STATIONS = ["run", "ski", "run", "sled push", "run", "sled pull", "run", "burpees", "run", "row", "run", "farmers", "run", "lunges", "run", "wall balls"];
 
-  const writings = [...inHouse, ...legacy];
-
+export default function Home() {
   return (
-    <main>
+    <>
       <Nav />
-      <Hero />
-      <Projects />
-      <Writing writings={writings} />
-      <Reading />
-      <Goals />
+      <main className="mx-auto max-w-6xl px-4 pt-24 pb-16 md:px-8 md:pt-28">
+        <div className="grid auto-rows-[168px] grid-cols-2 gap-3 md:auto-rows-[190px] md:grid-cols-4 md:gap-4">
+          {/* intro */}
+          <Tile i={0} className="col-span-2 row-span-2 bg-[#0f0f12] p-6 md:p-8">
+            <div className="flex h-full flex-col">
+              <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[11px] text-white/70">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                building pestlaunch os
+              </span>
+              <h1 className="mt-auto font-mono text-5xl font-semibold tracking-tighter text-white md:text-7xl">daisydaines</h1>
+              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
+                builder, data analyst and former college coach. i make software for the trades, chart shots for fun, and
+                train for hyrox.
+              </p>
+              <div className="mt-5 flex gap-2">
+                {social.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-white/10 px-3 py-1 font-mono text-xs text-white/60 transition-colors hover:bg-white hover:text-black"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </Tile>
+
+          {/* hyrox */}
+          <Tile i={1} className="col-span-1 row-span-2 border-transparent bg-[#f5c542] p-5 text-black md:p-6">
+            <div className="flex h-full flex-col">
+              <p className="font-mono text-[11px] font-semibold tracking-widest">HYROX · LAS VEGAS</p>
+              <p className="font-mono text-[11px] text-black/55">mar 13, 2027</p>
+              <p className="mt-auto font-mono text-7xl font-bold leading-none tracking-tighter tabular-nums md:text-8xl">
+                <Countdown />
+              </p>
+              <p className="mt-1 font-mono text-xs text-black/60">days to the start line</p>
+              <div className="mt-5 flex h-8 items-end gap-[3px]" aria-hidden>
+                {STATIONS.map((s, i) => (
+                  <span
+                    key={i}
+                    title={s}
+                    className={`flex-1 rounded-sm transition-all duration-300 group-hover:opacity-100 ${
+                      s === "run" ? "h-3 bg-black/80" : "h-full bg-black/35"
+                    }`}
+                    style={{ transitionDelay: `${i * 25}ms` }}
+                  />
+                ))}
+              </div>
+              <p className="mt-3 font-mono text-[11px] text-black/60">race 01 · SLC mixed doubles ✓</p>
+            </div>
+          </Tile>
+
+          {/* pestlaunch */}
+          <Tile i={2} href="https://victory-pest.vercel.app" className="col-span-1 border-transparent bg-[#38b6ff] p-5 text-black">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logos/pestlaunch-icon.png"
+              alt=""
+              className="absolute -right-6 -bottom-8 h-36 w-36 rotate-12 opacity-90 transition-transform duration-500 group-hover:-translate-y-3 group-hover:rotate-0"
+            />
+            <p className="relative text-lg font-bold tracking-tight">PestLaunch OS</p>
+            <p className="relative font-mono text-[11px] text-black/60">os for pest-control companies</p>
+            <span className="absolute bottom-5 left-5 inline-flex items-center gap-1 rounded-full bg-black px-2.5 py-1 font-mono text-[11px] text-white">
+              live <ArrowUpRight size={12} />
+            </span>
+          </Tile>
+
+          {/* god first */}
+          <Tile i={3} className="col-span-1 bg-black p-5">
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <p className="text-2xl font-semibold leading-tight tracking-[0.25em] text-[#d4b595] transition-all duration-500 group-hover:tracking-[0.35em]">
+                GOD
+                <br />
+                FIRST
+              </p>
+              <p className="mt-3 font-mono text-[11px] text-white/40">app · launching soon</p>
+            </div>
+          </Tile>
+
+          {/* career gamecast */}
+          <Tile i={4} className="col-span-2 row-span-2 bg-[#0b0b0d] p-5 md:p-6">
+            <Gamecast />
+          </Tile>
+
+          {/* teams marquee */}
+          <Tile i={5} className="col-span-2 flex flex-col justify-between bg-[#121216] py-5">
+            <p className="px-5 font-mono text-[11px] tracking-widest text-white/40">8 TEAMS · 2010 → NOW</p>
+            <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+              <div className="animate-marquee flex w-max gap-4">
+                {[...TEAMS, ...TEAMS].map((t, i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={i}
+                    src={t.logo}
+                    alt={i < TEAMS.length ? t.name : ""}
+                    title={t.name}
+                    className="h-[88px] w-[120px] shrink-0 rounded-2xl bg-white/[0.06] object-contain p-4 grayscale transition-all duration-300 hover:grayscale-0"
+                  />
+                ))}
+              </div>
+            </div>
+            <p className="px-5 font-mono text-[11px] text-white/30">hs → mission → college → coaching → data → building</p>
+          </Tile>
+
+          {/* writing, locked */}
+          <Tile i={6} href="/writing" className="col-span-1 bg-[#141018] p-5">
+            <div className="space-y-2 blur-[3px] transition-all duration-500 group-hover:blur-[1.5px]" aria-hidden>
+              {[92, 70, 84, 55, 76].map((w, i) => (
+                <div key={i} className="h-2 rounded-full bg-white/25" style={{ width: `${w}%` }} />
+              ))}
+            </div>
+            <div className="absolute inset-x-5 bottom-5 flex items-end justify-between">
+              <div>
+                <p className="flex items-center gap-1.5 font-semibold text-white">
+                  <Lock size={14} /> writing
+                </p>
+                <p className="font-mono text-[11px] text-white/40">locker room · ask for the code</p>
+              </div>
+              <ArrowUpRight size={16} className="text-white/40 transition-colors group-hover:text-white" />
+            </div>
+          </Tile>
+
+          {/* countitprints */}
+          <Tile i={7} href="https://countitprints.com" className="col-span-1 border-transparent bg-[#f4efe6] p-5 text-black">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logos/countitprints.png"
+              alt=""
+              className="absolute right-4 bottom-4 h-20 w-20 object-contain transition-transform duration-500 group-hover:scale-110"
+            />
+            <p className="text-lg font-bold tracking-tight">countitprints</p>
+            <p className="font-mono text-[11px] text-black/55">shot chart posters</p>
+            <ArrowUpRight size={16} className="absolute top-5 right-5 text-black/40" />
+          </Tile>
+        </div>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

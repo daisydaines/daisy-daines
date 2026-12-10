@@ -41,3 +41,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal photos, not for git until cleared
+/_life-photos/
+/game3d/previews/
+/game3d/video/tools
+*.blend
+/game3d/models/
+/game3d/ai-refs/
+/game3d/
