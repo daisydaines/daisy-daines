@@ -35,7 +35,7 @@ export default function Home() {
               src="/me.webp"
               alt=""
               aria-hidden
-              className="pointer-events-none absolute right-0 bottom-0 h-[92%] w-auto object-contain object-right-bottom opacity-20 md:opacity-[0.36] grayscale transition-all duration-700 group-hover:opacity-50 group-hover:grayscale-[40%]"
+              className="pointer-events-none absolute right-0 bottom-0 h-[92%] translate-x-[7%] w-auto object-contain object-right-bottom opacity-20 md:opacity-[0.36] grayscale transition-all duration-700 group-hover:opacity-50 group-hover:grayscale-[40%]"
               style={{
                 maskImage: "linear-gradient(to left, #000 70%, transparent 100%), linear-gradient(to top, transparent 0%, #000 24%)",
                 maskComposite: "intersect",
