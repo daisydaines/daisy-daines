@@ -336,7 +336,7 @@ export function Gamecast() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     className={`flex w-max gap-10 whitespace-nowrap font-mono text-[11px] font-black tracking-[0.25em] ${reduce ? "" : "animate-marquee"}`}
-                    style={{ color: col, textShadow: `0 0 6px ${col}` }}
+                    style={{ color: col, textShadow: `0 0 6px ${col}`, animationDuration: `${Math.round(((ribbon.length + 22) * 4 * 9.5) / 30)}s` }}
                   >
                     {Array.from({ length: 8 }, (_, i) => (
                       <span key={i}>
