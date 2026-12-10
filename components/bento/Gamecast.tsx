@@ -177,12 +177,12 @@ function useCover() {
   return { ref, k };
 }
 
-function Badge({ logo, size }: { logo?: string; size: string }) {
+function Badge({ logo, tag, size }: { logo?: string; tag?: string; size: string }) {
   return logo ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logo} alt="" className={`${size} shrink-0 rounded-md bg-white/10 object-contain p-0.5`} />
   ) : (
-    <span className={`${size} grid shrink-0 place-items-center rounded-md bg-[#f5c542] font-mono text-[7px] font-black text-black`}>HYROX</span>
+    <span className={`${size} grid shrink-0 place-items-center rounded-md bg-[#f5c542] font-mono text-[7px] font-black text-black`}>{tag ?? "•"}</span>
   );
 }
 
@@ -200,7 +200,7 @@ export function Gamecast() {
   const cur = PLAYS[Math.min(n, PLAYS.length) - 1];
   const prev = n > 1 ? PLAYS[n - 2] : null;
   const col = ERAS[cur.era].color;
-  const ribbon = `${cur.org.toUpperCase()} · ${cur.title.toUpperCase()} · ${cur.years.toUpperCase()}`;
+  const ribbon = `${cur.org.toUpperCase()} · ${cur.title.toUpperCase()} · ${(cur.note ?? cur.years).toUpperCase()}`;
   const rimTop = ft(HOOP_X, 0);
 
   return (
@@ -209,7 +209,7 @@ export function Gamecast() {
       <div className="flex items-stretch gap-2">
         <div className="flex items-center gap-2.5 rounded-xl bg-white/[0.06] py-1.5 pr-3 pl-1.5">
           <motion.div key={cur.logo ?? "hrx"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}>
-            <Badge logo={cur.logo} size="h-8 w-8" />
+            <Badge logo={cur.logo} tag={cur.tag} size="h-8 w-8" />
           </motion.div>
           <div className="leading-none">
             <p className="font-mono text-[10px] tracking-widest text-white/45">DAINES</p>
@@ -434,12 +434,13 @@ export function Gamecast() {
               className="relative flex items-center gap-2.5 overflow-hidden rounded-xl border border-white/10 bg-black/70 py-2 pr-3 pl-3.5 backdrop-blur-md"
             >
               <span className="absolute top-0 bottom-0 left-0 w-[3px]" style={{ background: col }} />
-              <Badge logo={cur.logo} size="h-8 w-8" />
+              <Badge logo={cur.logo} tag={cur.tag} size="h-8 w-8" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[13px] leading-tight font-semibold text-white">{cur.call}</p>
-                <p className="truncate font-mono text-[10px] text-white/50">
+                <p className="truncate font-mono text-[10px] text-white/55">
                   {cur.title} · {cur.org} · {cur.years}
                 </p>
+                {cur.note && <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/80">{cur.note}</p>}
               </div>
               <div className="shrink-0 text-right font-mono leading-tight">
                 <p className="text-sm font-black tabular-nums" style={{ color: col }}>
