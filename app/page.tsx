@@ -6,6 +6,7 @@ import { Tile } from "@/components/bento/Tile";
 import { Gamecast } from "@/components/bento/Gamecast";
 import { Countdown } from "@/components/Countdown";
 import { Teams } from "@/components/bento/Teams";
+import { TypewriterTagline } from "@/components/TypewriterTagline";
 import { social, personalProjects, clientProjects } from "@/lib/data";
 
 // 8 runs + 8 stations
@@ -34,6 +35,9 @@ export default function Home() {
               }}
             />
             <div className="relative flex h-full flex-col">
+              <div className="h-7">
+                <TypewriterTagline className="text-white/60" caretClassName="bg-white/50" />
+              </div>
               <h1 className="mt-auto font-mono text-5xl leading-[0.9] font-semibold tracking-tighter text-white md:text-7xl">
                 daisy
                 <br />

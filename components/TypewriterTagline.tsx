@@ -17,7 +17,10 @@ const DELETING_MS = 38;
 const PAUSE_FULL = 1600;
 const PAUSE_EMPTY = 180;
 
-export function TypewriterTagline() {
+export function TypewriterTagline({
+  className = "text-foreground/50",
+  caretClassName = "bg-foreground/40",
+}: { className?: string; caretClassName?: string } = {}) {
   const [displayed, setDisplayed] = useState("");
   const [wordIdx, setWordIdx] = useState(0);
   const [phase, setPhase] = useState<"typing" | "pausing" | "deleting" | "waiting">("typing");
@@ -64,10 +67,10 @@ export function TypewriterTagline() {
   }, [displayed, wordIdx, phase]);
 
   return (
-    <span className="font-mono text-lg md:text-xl text-foreground/50 tracking-tight">
+    <span className={`font-mono text-lg md:text-xl tracking-tight ${className}`}>
       {displayed}
       <span
-        className="inline-block w-[2px] h-[1.1em] bg-foreground/40 ml-0.5 align-middle"
+        className={`inline-block w-[2px] h-[1.1em] ml-0.5 align-middle ${caretClassName}`}
         style={{ animation: "blink 1.1s step-end infinite" }}
       />
     </span>
